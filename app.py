@@ -6,7 +6,15 @@ import numpy as np
 import streamlit as st
 
 # Load the trained model and encoders
-model = load_model('model.h5')
+import tensorflow as tf
+model = load_model('model.h5', compile=False)
+model.compile(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=0.01),
+    loss=tf.keras.losses.BinaryCrossentropy(),
+    metrics=['accuracy']
+)
+
+
 le = pickle.load(open('le.pkl', 'rb'))
 ohe = pickle.load(open('ohe.pkl', 'rb'))
 scaler = pickle.load(open('scaler.pkl', 'rb'))
