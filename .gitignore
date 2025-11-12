@@ -1,0 +1,13 @@
+# Ignore virtual environments
+.venv/
+venv/
+
+# Ignore logs and temporary files
+logs/
+*.log
+__pycache__/
+.ipynb_checkpoints/
+
+# Ignore system files
+.DS_Store
+Thumbs.db
